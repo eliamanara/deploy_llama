@@ -148,3 +148,21 @@ litgpt.LLM.load(
 ## Run Offline
 
 Once downloaded, the model can be used without internet access.
+
+---
+
+# Run On Lightning AI
+
+Open Lightning AI and run the `server.py` script with:
+
+```bash
+python server.py
+```
+
+Find the URL and the headers to connect to the server via the API builder in Lightning AI.
+
+Replace `SERVER_URL` and `HEADERS` in `client.py` and run the latter on your local machine (after creating a virtual enviromnent and installing the dependencies in `requirements.txt`) with:
+
+```bash
+python client.py
+```

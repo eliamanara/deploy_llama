@@ -1,9 +1,11 @@
 import litgpt
 import litserve as ls
 
+
 class SimpleLitAPI(ls.LitAPI):
     def setup(self, device):
-        self.llm = litgpt.LLM.load("checkpoints/meta-llama/Meta-Llama-3-8B-Instruct")
+        self.llm = litgpt.LLM.load(
+            "checkpoints/meta-llama/Meta-Llama-3-8B-Instruct")
 
     def decode_request(self, request):
         return request["prompt"]
@@ -13,6 +15,7 @@ class SimpleLitAPI(ls.LitAPI):
 
     def encode_response(self, output):
         return {"output": output}
+
 
 if __name__ == "__main__":
     api = SimpleLitAPI()

@@ -1,43 +1,53 @@
 # client.py
+import os
 import requests
 import json
 import argparse
+from dotenv import load_dotenv
 
-# replace this URL with your exposed URL from the API builder. The URL looks like this
-# SERVER_URL = 'https://8000-01hxj54gh5yry3bpaw5k8s5t5j.cloudspaces.litng.ai'
-SERVER_URL = 'http://127.0.0.1:8000'
+
+load_dotenv()
+
+# Replace this URL with your exposed URL from the API builder.
+SERVER_URL = os.getenv('SERVER_URL')
+HEADERS = {"Authorization": os.getenv('AUTHORIZATION')}
+
 
 def main():
     # Set up command line argument parsing
-    parser = argparse.ArgumentParser(description="Send a prompt to the LitServe server.")
-    parser.add_argument("--prompt", type=str, required=True, help="The prompt text to generate text from.")
-    
+    parser = argparse.ArgumentParser(
+        description="Send a prompt to the LitServe server.")
+    parser.add_argument("--prompt", type=str, required=True,
+                        help="The prompt text to generate text from.")
+
     # Parse command line arguments
     args = parser.parse_args()
-    
+
     # Use the provided prompt from the command line
     prompt_text = args.prompt
-    
+
     # Define the server's URL and the endpoint
     predict_endpoint = "/predict"
-    
+
     # Prepare the request data as a dictionary
     request_data = {
         "prompt": prompt_text
     }
-    
+
     # Send a POST request to the server and receive the response
-    response = requests.post(f"{SERVER_URL}{predict_endpoint}", json=request_data)
-    
+    response = requests.post(
+        f"{SERVER_URL}{predict_endpoint}", json=request_data, headers=HEADERS)
+
     # Check if the request was successful
     if response.status_code == 200:
         # Parse the JSON response
         response_data = json.loads(response.text)
-        
+
         # Print the output from the response
         print("Response:", response_data["output"])
     else:
         print(f"Error: Received response code {response.status_code}")
+
 
 if __name__ == "__main__":
     main()
